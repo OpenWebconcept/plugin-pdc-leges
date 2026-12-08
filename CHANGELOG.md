@@ -1,5 +1,9 @@
 # Changelog
 
+## [v2.4.3] - 2026-12-08
+
+-   Chore: updated wp-cli to v3
+
 ## [v2.4.2] - 2026-11-02
 
 -   Fix: release workflow builds the zip on PHP 7.4 and resolves its dependencies to PHP 7.4 compatible versions
