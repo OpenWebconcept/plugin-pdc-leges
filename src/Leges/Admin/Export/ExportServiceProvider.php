@@ -64,7 +64,8 @@ class ExportServiceProvider extends ServiceProvider
     {
         $posts = get_posts([
             'post_type' => $this->postType,
-            'post_status' => 'any',
+            'post_status' => ['publish', 'future', 'draft', 'pending', 'private'],
+            'perm' => 'readable',
             'posts_per_page' => -1,
             'orderby' => 'title',
             'order' => 'ASC',
@@ -94,7 +95,7 @@ class ExportServiceProvider extends ServiceProvider
             $this->price($post->ID, 'new-price'),
             $this->percentage($post->ID, 'percentage'),
             $this->percentage($post->ID, 'new-percentage'),
-            (string) get_post_meta($post->ID, "{$this->prefix}-active-date", true),
+            $this->escapeFormula((string) get_post_meta($post->ID, "{$this->prefix}-active-date", true)),
             strip_tags(ShortcodeServiceProvider::generateShortcode($post->ID)),
         ];
     }
@@ -113,6 +114,6 @@ class ExportServiceProvider extends ServiceProvider
 
     protected function percentage(int $postId, string $key): string
     {
-        return str_replace('.', ',', (string) get_post_meta($postId, "{$this->prefix}-{$key}", true));
+        return $this->escapeFormula(str_replace('.', ',', (string) get_post_meta($postId, "{$this->prefix}-{$key}", true)));
     }
 }

@@ -57,6 +57,31 @@ class ExportServiceProviderTest extends TestCase
     }
 
     /** @test */
+    public function it_only_queries_leges_the_user_can_read()
+    {
+        WP_Mock::userFunction('get_posts', [
+            'times' => 1,
+            'args' => [
+                [
+                    'post_type' => 'pdc-leges',
+                    'post_status' => ['publish', 'future', 'draft', 'pending', 'private'],
+                    'perm' => 'readable',
+                    'posts_per_page' => -1,
+                    'orderby' => 'title',
+                    'order' => 'ASC',
+                ],
+            ],
+            'return' => [],
+        ]);
+
+        WP_Mock::userFunction('__', [
+            'return_arg' => 0,
+        ]);
+
+        $this->assertCount(1, $this->invokeMethod($this->service, 'rows'));
+    }
+
+    /** @test */
     public function it_builds_a_row_per_lege()
     {
         $post = m::mock(WP_Post::class);
@@ -69,8 +94,8 @@ class ExportServiceProviderTest extends TestCase
                     '_pdc-lege-price' => '1234.50',
                     '_pdc-lege-new-price' => '',
                     '_pdc-lege-percentage' => '0.1234',
-                    '_pdc-lege-new-percentage' => '',
-                    '_pdc-lege-active-date' => '01-01-2027',
+                    '_pdc-lege-new-percentage' => '@SUM(1)',
+                    '_pdc-lege-active-date' => '=1+1',
                 ][$key];
             },
         ]);
@@ -86,8 +111,8 @@ class ExportServiceProviderTest extends TestCase
             '1.234,50',
             '',
             '0,1234',
-            '',
-            '01-01-2027',
+            "'@SUM(1)",
+            "'=1+1",
             '[pdc::leges id="5"]',
         ], $this->invokeMethod($this->service, 'row', [$post]));
     }
