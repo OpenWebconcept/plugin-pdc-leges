@@ -18,6 +18,7 @@ return [
          * Providers specific to the admin.
          */
         'admin' => [
+            OWC\PDC\Leges\Admin\Export\ExportServiceProvider::class,
             OWC\PDC\Leges\Admin\QuickEdit\QuickEditServiceProvider::class,
             OWC\PDC\Leges\Metabox\MetaboxServiceProvider::class,
         ],

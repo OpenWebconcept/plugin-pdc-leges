@@ -51,6 +51,14 @@ msgstr "Breid de geregistreerde metaboxen uit met de volgende functies: een drem
 msgid "The following plugins are required to use the PDC Leges:"
 msgstr "De PDC Leges plugin heeft de volgende plugins nodig om te functioneren:"
 
+#: src/Leges/Admin/Export/ExportServiceProvider.php:34
+msgid "Download leges"
+msgstr "Leges downloaden"
+
+#: src/Leges/Admin/Export/ExportServiceProvider.php:80
+msgid "Title"
+msgstr "Titel"
+
 #: src/Leges/Admin/QuickEdit/QuickEditServiceProvider.php:154
 msgid "New price"
 msgstr "Nieuw bedrag"
