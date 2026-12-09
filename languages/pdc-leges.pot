@@ -51,6 +51,14 @@ msgstr ""
 msgid "The following plugins are required to use the PDC Leges:"
 msgstr ""
 
+#: src/Leges/Admin/Export/ExportServiceProvider.php:34
+msgid "Download leges"
+msgstr ""
+
+#: src/Leges/Admin/Export/ExportServiceProvider.php:80
+msgid "Title"
+msgstr ""
+
 #: src/Leges/Admin/QuickEdit/QuickEditServiceProvider.php:154
 msgid "New price"
 msgstr ""

@@ -115,6 +115,10 @@ The `id` attribute also accepts a comma separated list. The prices are then adde
 
 Leges which do not exist and leges which use a percentage instead of a price are skipped when adding up. The `owc/pdc/leges/shortcode/format` and `owc/pdc/leges/shortcode/after-format` filters apply to the total as well.
 
+### Download
+
+The leges overview in the admin has a 'Download leges' button. It downloads all leges as a CSV file.
+
 ### Filters & Actions
 
 There are various [hooks](https://codex.wordpress.org/Plugin_API/Hooks), which allows for changing the output.
