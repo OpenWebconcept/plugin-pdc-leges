@@ -21,7 +21,6 @@
   ],
   "require": {
     "php": "^7.4|^8.0",
-    "cmb2/cmb2": "^2.11",
     "wp-cli/wp-cli": "^3.0",
     "yahnis-elsts/plugin-update-checker": "^5.1"
   },

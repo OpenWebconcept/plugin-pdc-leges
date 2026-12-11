@@ -1,5 +1,14 @@
 # OWC PDC Leges
 
+## Requirements
+
+The following plugins must be installed and active:
+
+- [CMB2](https://wordpress.org/plugins/cmb2/)
+- [OpenPDC Base](https://github.com/OpenWebconcept/plugin-pdc-base)
+
+Since version 3.0.0 Composer no longer installs CMB2 with this plugin, so the site has to require it itself.
+
 ## Getting started
 
 ### Installation

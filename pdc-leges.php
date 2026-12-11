@@ -11,7 +11,7 @@
  * License URI:       https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12
  * Text Domain:       pdc-leges
  * Domain Path:       /languages
- * Requires plugins:  pdc-base
+ * Requires Plugins:  cmb2, pdc-base
  * Requires at least: 6.0
  * Requires PHP:      7.4
  */

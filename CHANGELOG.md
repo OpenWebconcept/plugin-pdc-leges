@@ -1,5 +1,10 @@
 # Changelog
 
+## [v3.0.0] - 2026-12-11
+
+-   Breaking: drop the `cmb2/cmb2` Composer requirement; sites must require CMB2 themselves
+-   Chore: declare CMB2 next to OpenPDC Base in the `Requires Plugins` plugin header
+
 ## [v2.4.3] - 2026-12-08
 
 -   Chore: updated wp-cli to v3
