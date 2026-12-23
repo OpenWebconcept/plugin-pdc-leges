@@ -5,6 +5,7 @@ namespace OWC\PDC\Leges\PostType;
 use ExtCPTs\PostType;
 use OWC\PDC\Base\Foundation\ServiceProvider;
 use OWC\PDC\Leges\Shortcode\ShortcodeServiceProvider;
+use WP_Query;
 
 class LegesPostTypeServiceProvider extends ServiceProvider
 {
@@ -15,6 +16,8 @@ class LegesPostTypeServiceProvider extends ServiceProvider
     {
         $this->plugin->loader->addAction('init', $this, 'registerPostType');
         $this->plugin->loader->addFilter("ext-cpts/{$this->postType}/filter-query/{$this->prefix}_post_id", $this, 'filterByPostId', 10, 3);
+        // After Extended CPTs has translated the column into a meta_key sort on priority 10.
+        $this->plugin->loader->addAction('pre_get_posts', $this, 'keepLegesWithoutActiveDate', 11);
     }
 
     public function registerPostType(): PostType
@@ -127,5 +130,36 @@ class LegesPostTypeServiceProvider extends ServiceProvider
         }
 
         return $return;
+    }
+
+    /**
+     * Sorting on a meta_key drops every lege that never had an active date saved.
+     */
+    public function keepLegesWithoutActiveDate(WP_Query $query): void
+    {
+        $metaKey = "{$this->prefix}-active-date";
+
+        if (! is_admin() || $query->get('post_type') !== $this->postType || $query->get('meta_key') !== $metaKey) {
+            return;
+        }
+
+        $query->set('meta_key', '');
+        $query->set('meta_query', [
+            'relation' => 'AND',
+            $query->get('meta_query') ?: [],
+            [
+                'relation' => 'OR',
+                // Sort on the NOT EXISTS clause: only its join is limited to this meta key.
+                'active_date' => [
+                    'key' => $metaKey,
+                    'compare' => 'NOT EXISTS',
+                ],
+                [
+                    'key' => $metaKey,
+                    'compare' => 'EXISTS',
+                ],
+            ],
+        ]);
+        $query->set('orderby', 'active_date');
     }
 }

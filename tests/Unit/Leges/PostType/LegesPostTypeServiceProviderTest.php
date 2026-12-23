@@ -60,9 +60,56 @@ class LegesPostTypeServiceProviderTest extends TestCase
             3,
         ])->once();
 
+        $this->plugin->loader->shouldReceive('addAction')->withArgs([
+            'pre_get_posts',
+            $this->service,
+            'keepLegesWithoutActiveDate',
+            11,
+        ])->once();
+
         $this->service->register();
 
         // Is in place for passing this test when Mockery is not returning errors.
         $this->assertTrue(true);
+    }
+
+    /** @test */
+    public function sorting_on_active_date_keeps_leges_without_a_date()
+    {
+        WP_Mock::userFunction('is_admin', ['return' => true]);
+
+        $query = $this->mockQuery(['post_type' => $this->postType, 'meta_key' => "{$this->prefix}-active-date"]);
+        $query->shouldReceive('set')->with('meta_key', '')->once();
+        $query->shouldReceive('set')->with('orderby', 'active_date')->once();
+        $query->shouldReceive('set')->with('meta_query', m::on(function (array $metaQuery) {
+            return 'OR' === $metaQuery[1]['relation']
+                && 'NOT EXISTS' === $metaQuery[1]['active_date']['compare']
+                && 'EXISTS' === $metaQuery[1][0]['compare'];
+        }))->once();
+
+        $this->service->keepLegesWithoutActiveDate($query);
+
+        $this->assertTrue(true);
+    }
+
+    /** @test */
+    public function other_queries_are_left_alone()
+    {
+        WP_Mock::userFunction('is_admin', ['return' => true]);
+
+        $query = $this->mockQuery(['post_type' => $this->postType, 'orderby' => 'date']);
+        $query->shouldNotReceive('set');
+
+        $this->service->keepLegesWithoutActiveDate($query);
+
+        $this->assertTrue(true);
+    }
+
+    private function mockQuery(array $vars)
+    {
+        $query = m::mock('WP_Query');
+        $query->shouldReceive('get')->andReturnUsing(fn (string $key) => $vars[$key] ?? '');
+
+        return $query;
     }
 }
