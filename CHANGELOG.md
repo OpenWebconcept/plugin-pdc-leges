@@ -1,5 +1,9 @@
 # Changelog
 
+## [v2.4.4] - 2026-12-23
+
+-   Fix: keep leges without an active date in the admin list when sorting on that column
+
 ## [v2.4.3] - 2026-12-08
 
 -   Chore: updated wp-cli to v3
