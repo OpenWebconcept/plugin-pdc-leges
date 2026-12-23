@@ -10,11 +10,20 @@ class LegesPostTypeServiceProvider extends ServiceProvider
 {
     protected string $prefix = '_pdc-lege';
     protected string $postType = 'pdc-leges';
+    protected string $ownerTaxonomy = 'pdc-owner';
+
+    /**
+     * Value of the owner filter that selects the leges no PDC item with an owner uses.
+     */
+    public const NO_OWNER = 'none';
+
+    protected ?LegesUsageFinder $usageFinder = null;
 
     public function register(): void
     {
         $this->plugin->loader->addAction('init', $this, 'registerPostType');
         $this->plugin->loader->addFilter("ext-cpts/{$this->postType}/filter-query/{$this->prefix}_post_id", $this, 'filterByPostId', 10, 3);
+        $this->plugin->loader->addFilter("ext-cpts/{$this->postType}/filter-query/{$this->prefix}_owner", $this, 'filterByOwner', 10, 3);
     }
 
     public function registerPostType(): PostType
@@ -112,6 +121,12 @@ class LegesPostTypeServiceProvider extends ServiceProvider
                     'title' => 'ID',
                     'meta_search_key' => '', // Use the "meta_search_key" type in order to generate a text input
                 ],
+                "{$this->prefix}_owner" => [
+                    'title' => __('All owners', 'pdc-leges'),
+                    'label' => __('Filter by owner', 'pdc-leges'),
+                    'meta_key' => '', // Use the "meta_key" type in order to generate a dropdown, the query is set in filterByOwner().
+                    'options' => [$this, 'getOwnerFilterOptions'],
+                ],
             ],
         ];
 
@@ -127,5 +142,73 @@ class LegesPostTypeServiceProvider extends ServiceProvider
         }
 
         return $return;
+    }
+
+    /**
+     * Options of the owner filter: the owners of the PDC items, followed by an option for leges without an owner.
+     *
+     * @since 2.5.0
+     */
+    public function getOwnerFilterOptions(): array
+    {
+        if (! taxonomy_exists($this->ownerTaxonomy)) {
+            return [];
+        }
+
+        $terms = get_terms([
+            'taxonomy' => $this->ownerTaxonomy,
+            'hide_empty' => false,
+            'orderby' => 'name',
+        ]);
+
+        if (! is_array($terms)) {
+            return [];
+        }
+
+        $options = [];
+
+        foreach ($terms as $term) {
+            $options[$term->term_id] = $term->name;
+        }
+
+        $options[self::NO_OWNER] = __('No owner', 'pdc-leges');
+
+        return $options;
+    }
+
+    /**
+     * Limits the leges to the ones used by the PDC items of the chosen owner.
+     * With the "none" option, limits them to the leges that no PDC item with an owner uses.
+     *
+     * @since 2.5.0
+     */
+    public function filterByOwner(array $return, array $query, $filter): array
+    {
+        $owner = trim((string) ($query["{$this->prefix}_owner"] ?? ''));
+
+        if ('' === $owner) {
+            return $return;
+        }
+
+        if (self::NO_OWNER === $owner) {
+            $ids = $this->getUsageFinder()->findLegeIdsForAnyOwner();
+
+            if ([] !== $ids) {
+                $return['post__not_in'] = $ids;
+            }
+
+            return $return;
+        }
+
+        $ids = ctype_digit($owner) ? $this->getUsageFinder()->findLegeIdsForOwner((int) $owner) : [];
+
+        $return['post__in'] = [] !== $ids ? $ids : [0]; // An empty post__in would return all posts.
+
+        return $return;
+    }
+
+    protected function getUsageFinder(): LegesUsageFinder
+    {
+        return $this->usageFinder ??= new LegesUsageFinder();
     }
 }

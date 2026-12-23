@@ -267,3 +267,15 @@ msgstr ""
 #: src/Leges/Traits/WeekDays.php:19
 msgid "Sunday"
 msgstr ""
+
+#: src/Leges/PostType/LegesPostTypeServiceProvider.php:125
+msgid "All owners"
+msgstr ""
+
+#: src/Leges/PostType/LegesPostTypeServiceProvider.php:126
+msgid "Filter by owner"
+msgstr ""
+
+#: src/Leges/PostType/LegesPostTypeServiceProvider.php:174
+msgid "No owner"
+msgstr ""

@@ -18,6 +18,16 @@ class ShortcodeServiceProvider extends ServiceProvider
     }
 
     /**
+     * The tag of the shortcode, without brackets.
+     *
+     * @since 2.5.0
+     */
+    public static function getShortcodeTag(): string
+    {
+        return self::$shortcode;
+    }
+
+    /**
      * The generation of the shortcode.
      */
     public static function generateShortcode(int $id = 0): string

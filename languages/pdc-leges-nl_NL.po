@@ -263,3 +263,15 @@ msgstr "Zaterdag"
 #: src/Leges/Traits/WeekDays.php:19
 msgid "Sunday"
 msgstr "Zondag"
+
+#: src/Leges/PostType/LegesPostTypeServiceProvider.php:125
+msgid "All owners"
+msgstr "Alle eigenaren"
+
+#: src/Leges/PostType/LegesPostTypeServiceProvider.php:126
+msgid "Filter by owner"
+msgstr "Filter op eigenaar"
+
+#: src/Leges/PostType/LegesPostTypeServiceProvider.php:174
+msgid "No owner"
+msgstr "Geen eigenaar"

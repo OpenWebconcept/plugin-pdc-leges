@@ -115,6 +115,12 @@ The `id` attribute also accepts a comma separated list. The prices are then adde
 
 Leges which do not exist and leges which use a percentage instead of a price are skipped when adding up. The `owc/pdc/leges/shortcode/format` and `owc/pdc/leges/shortcode/after-format` filters apply to the total as well.
 
+### Owner filter
+
+The leges overview in the admin has a filter on the owners (`pdc-owner`) of the PDC items. Choosing an owner shows the leges whose shortcode is in the content or in any meta value, such as the FAQ, of a PDC item of that owner. A lege used by PDC items of several owners shows up for each of them.
+
+The option "No owner" shows the leges no PDC item with an owner uses: leges that are not used at all, and leges only used by PDC items without an owner.
+
 ### Filters & Actions
 
 There are various [hooks](https://codex.wordpress.org/Plugin_API/Hooks), which allows for changing the output.

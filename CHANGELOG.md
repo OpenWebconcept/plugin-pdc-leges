@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+-   Added: owner filter on the leges overview, which shows the leges used by the PDC items of an owner, or with "No owner" the leges no PDC item with an owner uses. Leges are found through the shortcode in the content and in all meta values of the PDC items
+
 ## [v2.4.3] - 2026-12-08
 
 -   Chore: updated wp-cli to v3
